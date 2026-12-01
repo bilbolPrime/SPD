@@ -54,6 +54,12 @@ For development, build an installable debug APK or launch the desktop game:
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk` and uses the local Android debug signing key.
 
+## AI Disclosure
+
+AI is a valuable tool for software engineers, whether it's used to write code, automate tests or streamline pipelines. Work that once took weeks can now be done over a weekend.
+
+This project was developed and maintained manually for over a decade. Starting with Reborn (2.0.0), AI was introduced to help generate boilerplate code, automate repetitive tasks and run thousands of tests. If you take issue with that, this is not the repository for you.
+
 ## License
 
 This project is distributed under the GNU GPL v3. See [LICENSE.txt](LICENSE.txt) for the full license text.
