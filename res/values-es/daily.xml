@@ -9,6 +9,13 @@
         <item>El sello roto</item>
         <item>El último puesto</item>
         <item>El tesoro del rey</item>
+        <item>Las compuertas</item>
+        <item>La cacería</item>
+        <item>Pólvora negra</item>
+        <item>El camino helado</item>
+        <item>Luchas en el foso</item>
+        <item>El boticario</item>
+        <item>Carga maldita</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>El Rey Rata está reuniendo a sus guardias. Llega hasta él antes que los refuerzos.</item>
@@ -18,5 +25,12 @@
         <item>Los demonios llegan por los lugares del ritual. Sella los tres.</item>
         <item>Están atacando el puesto avanzado. Resiste hasta que llegue ayuda.</item>
         <item>El oro del rey está bajo llave. Llévatelo y escapa antes de que cierren las puertas.</item>
+        <item>Las alcantarillas se inundan. Cierra tres compuertas y alcanza la salida del otro extremo.</item>
+        <item>Un mensajero lleva órdenes para los guardias. Detenlo antes de que escape.</item>
+        <item>Han tapiado tres almacenes de la mina. Abre las barricadas con explosivos y escapa antes del derrumbe.</item>
+        <item>El frío arrecia. Cruza las cuevas hasta el refugio.</item>
+        <item>El maestro del foso ofrece cuatro combates. Elige rivales antes de cada ronda.</item>
+        <item>Tres prisioneros necesitan medicinas. Encuentra las pociones adecuadas y llévaselas antes de que empeoren.</item>
+        <item>Una reliquia sellada descansa en las Salas Demoníacas. Llévala a la entrada.</item>
     </string-array>
 </resources>

@@ -9,6 +9,13 @@
         <item>Phong ấn bị phá</item>
         <item>Tiền đồn cuối cùng</item>
         <item>Kho báu của vua</item>
+        <item>Cửa cống</item>
+        <item>Cuộc truy đuổi</item>
+        <item>Thuốc súng đen</item>
+        <item>Con đường giá lạnh</item>
+        <item>Đấu trường</item>
+        <item>Người bào chế</item>
+        <item>Kiện hàng bị nguyền</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Vua Chuột đang tập hợp lính canh. Hãy đến chỗ hắn trước khi viện binh tới.</item>
@@ -18,5 +25,12 @@
         <item>Quỷ đang tràn qua các điểm nghi lễ. Hãy phong ấn cả ba nơi.</item>
         <item>Tiền đồn đang bị tấn công. Hãy cầm cự đến khi cứu viện tới.</item>
         <item>Vàng của nhà vua nằm sau những cánh cửa khóa. Hãy lấy vàng và thoát ra trước khi cổng đóng.</item>
+        <item>Cống ngầm đang ngập. Đóng ba cửa cống rồi đến lối ra bên kia.</item>
+        <item>Một người đưa tin đang mang lệnh cho lính canh ngục. Chặn hắn trước khi hắn thoát.</item>
+        <item>Ba kho trong mỏ đã bị rào kín. Dùng thuốc nổ phá rào và thoát trước khi hầm sập.</item>
+        <item>Trời càng lúc càng lạnh. Băng qua hang động đến nơi trú ẩn.</item>
+        <item>Chủ đấu trường đưa ra bốn trận đấu. Chọn đối thủ trước mỗi trận.</item>
+        <item>Ba tù nhân cần thuốc. Tìm đúng loại thuốc và mang về trước khi họ trở nặng.</item>
+        <item>Một cổ vật bị phong ấn nằm sâu trong Sảnh Quỷ. Hãy mang nó về lối vào.</item>
     </string-array>
 </resources>

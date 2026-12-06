@@ -9,6 +9,13 @@
         <item>La rompita sigelo</item>
         <item>La lasta antaŭposteno</item>
         <item>La reĝa trezoro</item>
+        <item>La kluzoj</item>
+        <item>La homĉaso</item>
+        <item>Nigra pulvo</item>
+        <item>La malvarma vojo</item>
+        <item>Bataloj en la kavo</item>
+        <item>La apotekisto</item>
+        <item>Malbenita ŝarĝo</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>La Rata Reĝo kunvenigas siajn gardistojn. Atingu lin antaŭ ol alvenos plifortigoj.</item>
@@ -18,5 +25,12 @@
         <item>Demonoj venas el la ritejoj. Sigelu ĉiujn tri.</item>
         <item>La antaŭposteno estas atakata. Defendu ĝin ĝis alvenos helpo.</item>
         <item>La oro de la reĝo estas malantaŭ ŝlositaj pordoj. Prenu ĝin kaj eskapu antaŭ ol la pordegoj fermiĝos.</item>
+        <item>La kloakoj inundiĝas. Fermu tri kluzojn, poste atingu la foran elirejon.</item>
+        <item>Kuriero portas ordonojn al la prizonaj gardistoj. Haltigu lin antaŭ lia fuĝo.</item>
+        <item>Tri minejaj provizejoj estas barikaditaj. Eksplodigu la barojn kaj eskapu antaŭ la disfalo de la tuneloj.</item>
+        <item>La malvarmo plifortiĝas. Transiru la kavernojn ĝis la ŝirmejo.</item>
+        <item>La kavomastro proponas kvar batalojn. Elektu kontraŭulojn antaŭ ĉiu rondo.</item>
+        <item>Tri malliberuloj bezonas kuracilojn. Trovu la ĝustajn pociojn kaj reportu ilin antaŭ ol ilia stato plimalboniĝos.</item>
+        <item>Sigelita relikvo kuŝas profunde en la Demonaj Haloj. Reportu ĝin al la enirejo.</item>
     </string-array>
 </resources>

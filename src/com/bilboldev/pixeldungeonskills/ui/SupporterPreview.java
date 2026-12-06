@@ -3,6 +3,7 @@ package com.bilboldev.pixeldungeonskills.ui;
 import com.bilboldev.pixeldungeonskills.CosmeticPets;
 import com.bilboldev.pixeldungeonskills.CosmeticAccessories;
 import com.bilboldev.pixeldungeonskills.HeroSkins;
+import com.bilboldev.pixeldungeonskills.StorageSkins;
 import com.bilboldev.noosa.Image;
 import com.bilboldev.noosa.Game;
 import com.bilboldev.noosa.MovieClip;
@@ -21,6 +22,7 @@ public final class SupporterPreview extends Component {
     private final SupporterAura aura;
     private final CosmeticAccessory accessory;
     private Image pet;
+    private Image storage;
     private boolean showcase;
     private float elapsed;
     private int appearance;
@@ -55,6 +57,16 @@ public final class SupporterPreview extends Component {
 
     public void accessory(int headwear) { accessory.style(headwear); }
 
+    public void storage(int skin) {
+        if (storage != null) {
+            remove(storage);
+            storage.destroy();
+        }
+        storage = StorageSkins.image(skin);
+        addToBack(storage);
+        layout();
+    }
+
     public void pet(int companion) {
         if (pet != null) {
             remove(pet);
@@ -83,6 +95,7 @@ public final class SupporterPreview extends Component {
         style(appearance % 5 + 1);
         pet(appearance % CosmeticPets.COUNT + 1);
         accessory(appearance % CosmeticAccessories.COUNT + 1);
+        storage(appearance % StorageSkins.COUNT + 1);
     }
 
     @Override public void update() {
@@ -96,19 +109,27 @@ public final class SupporterPreview extends Component {
             float opacity = Math.min(1, Math.min(elapsed / .25f, (4 - elapsed) / .25f));
             hero.alpha(opacity);
             if (pet != null) pet.alpha(opacity);
+            if (storage != null) storage.alpha(opacity);
         }
         super.update();
     }
 
     @Override protected void layout() {
-        float groupWidth = hero.width() + (pet == null ? 0 : pet.width() + 8);
-        hero.x = x + (width - groupWidth) / 2;
+        float gap = storage != null && width < 116 ? 4 : 8;
+        if (storage != null) storage.scale.set(width < 116 ? 1.5f : 2);
+        float left = storage == null ? 0 : storage.width() + gap;
+        float groupWidth = left + hero.width() + (pet == null ? 0 : pet.width() + gap);
+        hero.x = x + (width - groupWidth) / 2 + left;
         float headroom = 9 * hero.scale.y;
         hero.y = y + (height - hero.height() - headroom) / 2 + headroom;
         accessory.pose();
         aura.update();
+        if (storage != null) {
+            storage.x = hero.x - gap - storage.width();
+            storage.y = hero.y + hero.height() - storage.height();
+        }
         if (pet != null) {
-            pet.x = hero.x + hero.width() + 8;
+            pet.x = hero.x + hero.width() + gap;
             pet.y = hero.y + hero.height() - pet.height();
         }
     }

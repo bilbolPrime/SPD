@@ -23,6 +23,7 @@ import com.bilboldev.noosa.TextureFilm;
 import com.bilboldev.noosa.Tilemap;
 import com.bilboldev.noosa.tweeners.AlphaTweener;
 import com.bilboldev.pixeldungeonskills.Dungeon;
+import com.bilboldev.pixeldungeonskills.StorageSkins;
 import com.bilboldev.pixeldungeonskills.levels.Level;
 import com.bilboldev.pixeldungeonskills.levels.Terrain;
 import com.bilboldev.utils.Point;
@@ -76,6 +77,7 @@ public class DungeonTilemapOld extends Tilemap {
 	}
 
 	protected int getTileVisual(int cell, int tile) {
+        if (tile == Terrain.STORAGE && StorageSkins.selected() != 0) return Terrain.EMPTY;
 		if ((Terrain.flags[tile] & Terrain.LIQUID) != 0) {
 			if (cell < mapWidth || cell >= size - mapWidth || cell % mapWidth == 0 || (cell + 1) % mapWidth == 0)
 				return Terrain.WATER;
@@ -139,6 +141,7 @@ public class DungeonTilemapOld extends Tilemap {
 	}
 
 	public static Image tile(int index ) {
+        if (index == Terrain.STORAGE && StorageSkins.selected() != 0) return StorageSkins.image(StorageSkins.selected());
 		Image img = new Image( instance.texture );
 		img.frame( instance.tileset.get( index ) );
 		return img;

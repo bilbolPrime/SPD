@@ -9,6 +9,13 @@
         <item>Segel yang Retak</item>
         <item>Pos Terakhir</item>
         <item>Harta Sang Raja</item>
+        <item>Pintu air</item>
+        <item>Perburuan kurir</item>
+        <item>Bubuk mesiu</item>
+        <item>Jalan membeku</item>
+        <item>Pertarungan arena</item>
+        <item>Sang peramu obat</item>
+        <item>Muatan terkutuk</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Raja Tikus sedang mengumpulkan penjaga. Temui dia sebelum bala bantuan tiba.</item>
@@ -18,5 +25,12 @@
         <item>Iblis berdatangan dari tempat-tempat ritual. Segel ketiganya.</item>
         <item>Pos pertahanan diserang. Bertahanlah sampai bantuan tiba.</item>
         <item>Emas raja tersimpan di balik pintu terkunci. Ambil emasnya dan kabur sebelum gerbang ditutup.</item>
+        <item>Selokan mulai terendam. Tutup tiga pintu air, lalu capai jalan keluar di ujung lain.</item>
+        <item>Seorang kurir membawa perintah bagi penjaga penjara. Hentikan dia sebelum lolos.</item>
+        <item>Tiga gudang tambang tertutup barikade. Ledakkan penghalangnya dan kabur sebelum terowongan runtuh.</item>
+        <item>Udara makin dingin. Lintasi gua menuju tempat berlindung.</item>
+        <item>Pengelola arena menawarkan empat pertarungan. Pilih lawan sebelum tiap ronde.</item>
+        <item>Tiga tahanan membutuhkan obat. Temukan ramuan yang tepat dan bawa kembali sebelum kondisi mereka memburuk.</item>
+        <item>Relik tersegel tersimpan jauh di Aula Iblis. Bawa kembali ke pintu masuk.</item>
     </string-array>
 </resources>

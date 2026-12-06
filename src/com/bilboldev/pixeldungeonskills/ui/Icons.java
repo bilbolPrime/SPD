@@ -262,6 +262,7 @@ public enum Icons {
 	public static Image get( HeroClass cl ) {
 		switch (cl) {
 		case WARRIOR:
+		case GAUNTLET:
 			return get( WARRIOR );
 		case MAGE:
 			return get( MAGE );
@@ -274,7 +275,7 @@ public enum Icons {
 		case MERCENARY:
 			return get( MERCENARY );
 		default:
-			return null;
+			return get( SKULL );
 		}
 	}
 }

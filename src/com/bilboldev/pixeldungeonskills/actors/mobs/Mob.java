@@ -646,6 +646,11 @@ public abstract class Mob extends Char {
     }
 
     boolean noLoot = false;
+    public void noRewards() {
+        EXP = maxLvl = 0;
+        noLoot();
+    }
+
     public void noLoot(){
 		lootChance = 0;
 

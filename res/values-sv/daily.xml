@@ -9,6 +9,13 @@
         <item>Det brutna sigillet</item>
         <item>Den sista utposten</item>
         <item>Kungens skatt</item>
+        <item>Slussarna</item>
+        <item>Människojakten</item>
+        <item>Svartkrut</item>
+        <item>Den kalla vägen</item>
+        <item>Gropstrider</item>
+        <item>Apotekaren</item>
+        <item>Förbannad last</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Råttkungen samlar sina vakter. Nå honom innan förstärkningarna kommer.</item>
@@ -18,5 +25,12 @@
         <item>Demoner tar sig in genom ritualplatserna. Försegla alla tre.</item>
         <item>Utposten är under attack. Håll ut tills hjälpen kommer.</item>
         <item>Kungens guld är inlåst. Ta det och fly innan portarna stängs.</item>
+        <item>Kloakerna svämmar över. Stäng tre slussar och nå den bortre utgången.</item>
+        <item>En kurir bär order till fängelsets vakter. Stoppa honom innan han flyr.</item>
+        <item>Tre förråd i gruvan är barrikaderade. Spräng dem och fly innan tunnlarna rasar.</item>
+        <item>Kylan tilltar. Korsa grottorna och nå skyddet.</item>
+        <item>Gropmästaren erbjuder fyra strider. Välj dina motståndare inför varje omgång.</item>
+        <item>Tre fångar behöver medicin. Hitta rätt drycker och återvänd innan de blir sämre.</item>
+        <item>En förseglad relik ligger djupt i Demonhallarna. Bär den till ingången.</item>
     </string-array>
 </resources>

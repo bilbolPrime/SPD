@@ -10,8 +10,8 @@ buildscript {
 
 ext {
     appName = 'Skillful Pixel Dungeon'
-    appVersionName = '2.5.0'
-    appVersionCode = 150
+    appVersionName = '2.6.0'
+    appVersionCode = 151
     versionTag = "v${appVersionName}"
     gdxVersion = '1.13.1'
 }

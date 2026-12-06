@@ -78,7 +78,7 @@ public class TitleScene extends PixelScene {
 
     private final ArrayList<TitleMenuButton> buttons = new ArrayList<>();
     private TitleBackdrop backdrop;
-    private TitleLayer home, outgoing;
+    private TitleLayer home, outgoing, incoming;
     private TitleHubPanel panel;
     private Page page;
     private float transition = 1;
@@ -121,6 +121,7 @@ public class TitleScene extends PixelScene {
         add(backdrop = new TitleBackdrop(portrait));
         shade(w, h, portrait);
         add(home = new TitleLayer());
+        incoming = home;
 
         if (Music.INSTANCE.isCurrent(Presentation.titleMusic())) {
             audioTime = 2f;
@@ -181,6 +182,7 @@ public class TitleScene extends PixelScene {
         if (page != Page.HOME) {
             home.visible = home.active = false;
             add(panel = TitleHubPanel.create(this, page, backdrop));
+            incoming = panel;
             bringToFront(panel);
         }
 
@@ -244,6 +246,7 @@ public class TitleScene extends PixelScene {
         }
         backdrop.selectHeroes(selectedHero, StartScene.companionLeader());
         add(panel = TitleHubPanel.create(this, Page.HEROES, backdrop));
+        incoming = panel;
         bringToFront(panel);
     }
 
@@ -255,21 +258,24 @@ public class TitleScene extends PixelScene {
         if (destination == page || transitioning() || Window.topWindow() != null) return;
         StartScene.cancelStartFlow();
         backdrop.selectHero(selectedHero);
-        outgoing = page == Page.HOME ? home : panel;
+        outgoing = incoming;
         outgoing.active = false;
-        page = rememberedPage = destination;
         transition = PixelDungeon.titleAnimation() ? 0 : 1;
         if (destination == Page.HOME) {
             panel = null;
+            incoming = home;
             home.visible = true;
             home.opacity = 0;
             home.active = false;
         } else {
-            add(panel = TitleHubPanel.create(this, page, backdrop));
+            add(panel = TitleHubPanel.create(this, destination, backdrop));
+            incoming = panel;
+
             bringToFront(panel);
             panel.opacity = 0;
             panel.active = false;
         }
+        page = rememberedPage = destination;
         backdrop.visit(page, transition == 1);
         updateTransition(0);
     }
@@ -287,7 +293,6 @@ public class TitleScene extends PixelScene {
                 outgoing = null;
             }
         }
-        TitleLayer incoming = page == Page.HOME ? home : panel;
         incoming.opacity = Math.max(0, Math.min(1, (transition - .45f) / .55f));
         incoming.active = transition == 1;
     }

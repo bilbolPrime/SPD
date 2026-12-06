@@ -56,6 +56,14 @@ public final class Presentation {
         Toolbar.refreshButtonLayout();
     }
 
+    public static boolean confirmCombatMovement() {
+        return Preferences.INSTANCE.getBoolean("confirm_combat_movement", true);
+    }
+
+    public static void confirmCombatMovement(boolean enabled) {
+        Preferences.INSTANCE.put("confirm_combat_movement", enabled);
+    }
+
     public static boolean dungeonEffects() {
         return Preferences.INSTANCE.getBoolean("reborn_effects", true);
     }

@@ -9,6 +9,13 @@
         <item>Zlomená pečeť</item>
         <item>Poslední výspa</item>
         <item>Královský poklad</item>
+        <item>Stavidla</item>
+        <item>Štvanice</item>
+        <item>Černý prach</item>
+        <item>Ledová cesta</item>
+        <item>Boje v jámě</item>
+        <item>Lékárník</item>
+        <item>Prokletý náklad</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Krysí král svolává své stráže. Dostaň se k němu, než dorazí posily.</item>
@@ -18,5 +25,12 @@
         <item>Z obřadních míst přicházejí démoni. Zapečeť všechna tři.</item>
         <item>Základna je pod útokem. Ubraň ji, než dorazí pomoc.</item>
         <item>Královo zlato je pod zámkem. Zmocni se ho a unikni, než se zavřou brány.</item>
+        <item>Stoky se zaplavují. Zavři tři stavidla a dostaň se ke vzdálenému východu.</item>
+        <item>Posel nese rozkazy vězeňským strážím. Zastav ho, než uteče.</item>
+        <item>Tři sklady v dole jsou zabarikádované. Odpal zábrany a uteč před závalem.</item>
+        <item>Chlad sílí. Projdi jeskyněmi do úkrytu.</item>
+        <item>Správce jámy nabízí čtyři souboje. Před každým si vyber protivníky.</item>
+        <item>Tři vězni potřebují léky. Najdi správné lektvary a vrať se, než se jejich stav zhorší.</item>
+        <item>Hluboko v Démonických síních leží zapečetěná relikvie. Dones ji ke vchodu.</item>
     </string-array>
 </resources>

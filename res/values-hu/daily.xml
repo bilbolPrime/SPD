@@ -9,6 +9,13 @@
         <item>A megtört pecsét</item>
         <item>Az utolsó őrhely</item>
         <item>A király kincse</item>
+        <item>A zsilipek</item>
+        <item>Hajsza</item>
+        <item>Fekete lőpor</item>
+        <item>A hideg út</item>
+        <item>Veremharcok</item>
+        <item>A patikus</item>
+        <item>Elátkozott teher</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>A Patkánykirály gyűjti az őrségét. Érd el, mielőtt megérkezik az erősítés.</item>
@@ -18,5 +25,12 @@
         <item>Démonok érkeznek a szertartáshelyekről. Zárd le mindhármat.</item>
         <item>Az előőrsöt támadják. Tarts ki, amíg megérkezik a segítség.</item>
         <item>A király aranyát zárt ajtók őrzik. Szerezd meg, és menekülj el, mielőtt bezárulnak a kapuk.</item>
+        <item>Elönti a víz a csatornákat. Zárj el három zsilipet, majd érd el a túlsó kijáratot.</item>
+        <item>Egy futár parancsokat visz a börtön őreinek. Állítsd meg, mielőtt megszökik.</item>
+        <item>A bánya három raktárát elbarikádozták. Robbantsd fel a torlaszokat, és menekülj, mielőtt beomlanak a járatok.</item>
+        <item>Egyre hidegebb van. Kelj át a barlangokon, és érd el a menedéket.</item>
+        <item>A veremmester négy harcot kínál. Minden forduló előtt válassz ellenfeleket.</item>
+        <item>Három rabnak gyógyszer kell. Keresd meg a megfelelő italokat, és vidd vissza őket, mielőtt romlik az állapotuk.</item>
+        <item>A Démoncsarnokok mélyén egy lepecsételt ereklye hever. Vidd vissza a bejárathoz.</item>
     </string-array>
 </resources>

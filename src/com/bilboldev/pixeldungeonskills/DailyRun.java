@@ -13,6 +13,14 @@ import com.bilboldev.pixeldungeonskills.levels.DailyHuntLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailySealLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyOutpostLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyHoardLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyAdventureLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyFloodLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyManhuntLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyPowderLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyColdRoadLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyPitLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyApothecaryLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyCargoLevel;
 import com.bilboldev.pixeldungeonskills.actors.mobs.DailyQuarry;
 import com.bilboldev.pixeldungeonskills.messages.Messages;
 import com.bilboldev.pixeldungeonskills.network.PartyConnection;
@@ -29,9 +37,9 @@ import java.util.TimeZone;
 import java.util.UUID;
 
 public final class DailyRun {
-    public static final int REVISION = 9;
+    public static final int REVISION = 10;
     static final String HISTORY = "daily-history.dat";
-    public static final int EVENTS = 7;
+    public static final int EVENTS = 14;
     private static final HeroClass[] HEROES = {HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE,
             HeroClass.HUNTRESS, HeroClass.NECROMANCER, HeroClass.MERCENARY};
     private static final long FORK_SALT = forkSalt(PartyConnection.FORK_ID);
@@ -168,16 +176,12 @@ public final class DailyRun {
         HeroSkins.localChoice = 0;
         Dungeon.init();
         Dungeon.challenges = 0;
-        Dungeon.depth = scenario(day) == 6 ? 19 : scenario(day) == 0 ? 4
-                : scenario(day) == 1 || scenario(day) == 5 ? 9 : scenario(day) == 4 ? 24 : 14;
+        int event = scenario(day);
+        Dungeon.depth = event == 6 || event == 11 ? 19 : event == 0 || event == 7 ? 4
+                : event == 1 || event == 5 || event == 8 || event == 12 ? 9 : event == 4 || event == 13 ? 24 : 14;
         loadout(day).equip(Dungeon.hero);
         try (Random.Scope random = RunSeed.scope(RunSeed.FLOOR, 0)) {
-            if (scenario(day) == 6) Dungeon.level = new DailyHoardLevel();
-            else if (scenario(day) == 5) Dungeon.level = new DailyOutpostLevel();
-            else if (scenario(day) == 4) Dungeon.level = new DailySealLevel();
-            else if (scenario(day) == 3) Dungeon.level = new DailyHuntLevel();
-            else if (scenario(day) == 2) Dungeon.level = new DailyMineLevel();
-            else Dungeon.level = new DailyLevel();
+            Dungeon.level = createLevel(event);
             Dungeon.level.create();
         }
         record(0);
@@ -190,6 +194,25 @@ public final class DailyRun {
         return new DailyLoadout(date, dayHash(date, 4));
     }
 
+    public static DailyLevel createLevel(int event) {
+        switch (event) {
+            case 0: case 1: return new DailyLevel();
+            case 2: return new DailyMineLevel();
+            case 3: return new DailyHuntLevel();
+            case 4: return new DailySealLevel();
+            case 5: return new DailyOutpostLevel();
+            case 6: return new DailyHoardLevel();
+            case 7: return new DailyFloodLevel();
+            case 8: return new DailyManhuntLevel();
+            case 9: return new DailyPowderLevel();
+            case 10: return new DailyColdRoadLevel();
+            case 11: return new DailyPitLevel();
+            case 12: return new DailyApothecaryLevel();
+            case 13: return new DailyCargoLevel();
+            default: throw new IllegalArgumentException("Unknown daily event: " + event);
+        }
+    }
+
     public static int startingLevel(long date) {
         return 5 + 3 * equipmentTier(date);
     }
@@ -199,7 +222,8 @@ public final class DailyRun {
     }
 
     public static HeroSubClass subclass(long date) {
-        if (scenario(date) < 2) return HeroSubClass.NONE;
+        int event = scenario(date);
+        if (event < 2 || event == 7 || event == 8 || event == 12) return HeroSubClass.NONE;
         boolean first = (dayHash(date, 3) & 1) == 0;
         switch (hero(date)) {
             case WARRIOR: return first ? HeroSubClass.GLADIATOR : HeroSubClass.BERSERKER;
@@ -214,7 +238,12 @@ public final class DailyRun {
 
     private static int equipmentTier(long date) {
         int event = scenario(date);
-        return event == 5 ? 1 : event == 4 || event == 6 ? 3 : Math.min(event, 2);
+        switch (event) {
+            case 0: case 7: return 0;
+            case 1: case 5: case 8: case 12: return 1;
+            case 2: case 3: case 9: case 10: return 2;
+            default: return 3;
+        }
     }
 
     public static void spend(float time) {
@@ -247,6 +276,7 @@ public final class DailyRun {
     public static String objective() {
         if (!(Dungeon.level instanceof DailyLevel)) return "";
         DailyLevel level = (DailyLevel)Dungeon.level;
+        if (level instanceof DailyAdventureLevel) return ((DailyAdventureLevel)level).objective();
         if (level instanceof DailyHoardLevel) {
             DailyHoardLevel city = (DailyHoardLevel)level;
             return Messages.get(city.goldTaken() ? "daily.hoard_escape" : city.alarmRaised() ? "daily.hoard_collect"
@@ -276,6 +306,7 @@ public final class DailyRun {
     }
 
     public static String objectiveDetails() {
+        if (Dungeon.level instanceof DailyAdventureLevel) return ((DailyAdventureLevel)Dungeon.level).details();
         if (Dungeon.level instanceof DailyOutpostLevel) {
             DailyOutpostLevel level = (DailyOutpostLevel)Dungeon.level;
             StringBuilder text = new StringBuilder(objective());

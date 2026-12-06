@@ -989,5 +989,40 @@
         ]
       }
     ]
+  },
+  {
+    "version": "2.6.0",
+    "build": 151,
+    "date": "2026-12-06",
+    "sections": [
+      {
+        "title": "Daily Challenges",
+        "notes": [
+          "Added _seven daily events_: Floodgates, The Manhunt, Black Powder, The Cold Road, Pit Fights, The Apothecary and Cursed Cargo.",
+          "Daily Challenge quickslots now prioritize _bows, guns and wands_."
+        ]
+      },
+      {
+        "title": "QoL Changes",
+        "notes": [
+          "The warning before _walking away from combat_ can now be turned off in Settings or Quick Settings.",
+          "Pets no longer jump onto the hero."
+        ]
+      },
+      {
+        "title": "Shop Changes",
+        "notes": [
+          "The _Ice Caves shop_ now always stocks a _Potion of Frost_ instead of a Scroll Holder."
+        ]
+      },
+      {
+        "title": "Fixes",
+        "notes": [
+          "Fixed crashes when navigating the _title screen_ and opening _Rankings_.",
+          "Fixed thin lines between tiles when zoomed in using _2.5D view_.",
+          "Adjusted the _propeller cap_ to sit properly on the hero's head."
+        ]
+      }
+    ]
   }
 ]

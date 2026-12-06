@@ -9,6 +9,13 @@
         <item>Il sigillo spezzato</item>
         <item>L\'ultimo avamposto</item>
         <item>Il tesoro del re</item>
+        <item>Le chiuse</item>
+        <item>La caccia all\'uomo</item>
+        <item>Polvere nera</item>
+        <item>La via del gelo</item>
+        <item>Combattimenti nella fossa</item>
+        <item>Lo speziale</item>
+        <item>Carico maledetto</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Il Re dei ratti sta radunando le guardie. Raggiungilo prima che arrivino i rinforzi.</item>
@@ -18,5 +25,12 @@
         <item>I demoni arrivano dai siti rituali. Sigillali tutti e tre.</item>
         <item>L\'avamposto è sotto attacco. Resisti fino all\'arrivo dei soccorsi.</item>
         <item>L\'oro del re è sotto chiave. Prendilo e fuggi prima che i cancelli si chiudano.</item>
+        <item>Le fogne si stanno allagando. Abbassa le tre paratoie, poi raggiungi l\'uscita più lontana.</item>
+        <item>Un corriere porta ordini alle guardie della prigione. Fermalo prima che fugga.</item>
+        <item>Tre depositi della miniera sono barricati. Aprili con gli esplosivi e fuggi prima del crollo.</item>
+        <item>Il freddo si fa più intenso. Attraversa le grotte e raggiungi il rifugio.</item>
+        <item>Il maestro della fossa propone quattro scontri. Scegli gli avversari prima di ogni round.</item>
+        <item>Tre prigionieri hanno bisogno di medicine. Trova le pozioni giuste e portagliele prima che peggiorino.</item>
+        <item>Una reliquia sigillata giace nelle Sale Demoniache. Riportala all\'ingresso.</item>
     </string-array>
 </resources>

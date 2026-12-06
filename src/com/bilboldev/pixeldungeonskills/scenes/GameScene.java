@@ -54,6 +54,7 @@ import com.bilboldev.pixeldungeonskills.ui.BuffIndicator;
 import com.bilboldev.pixeldungeonskills.messages.Messages;
 import com.bilboldev.pixeldungeonskills.levels.traps.Trap;
 import com.bilboldev.pixeldungeonskills.thetiles.DungeonTerrainTilemap;
+import com.bilboldev.pixeldungeonskills.thetiles.StorageDecoration;
 import com.bilboldev.pixeldungeonskills.thetiles.DungeonTileSheet;
 import com.bilboldev.pixeldungeonskills.thetiles.DungeonTilemap;
 import com.bilboldev.pixeldungeonskills.thetiles.DungeonTilemapOld;
@@ -141,6 +142,7 @@ public class GameScene extends PixelScene {
 
     protected SkinnedBlock water;
 	protected DungeonTilemapOld tiles;
+    StorageDecoration storageDecoration;
 	private GridTileMap visualGrid;
 	private TerrainFeaturesTilemap terrainFeatures;
 	private RaisedTerrainTilemap raisedTerrain;
@@ -251,6 +253,9 @@ public class GameScene extends PixelScene {
 
 		Dungeon.level.addVisuals( this );
 
+        storageDecoration = new StorageDecoration();
+        terrain.add(storageDecoration);
+
 		plants = new Group();
 		add( plants );
 
@@ -329,6 +334,7 @@ public class GameScene extends PixelScene {
 		add( emitters );
         if (Dungeon.level instanceof com.bilboldev.pixeldungeonskills.levels.IceCavesLevel
                 || Dungeon.level instanceof com.bilboldev.pixeldungeonskills.levels.DailyHuntLevel
+                || Dungeon.level instanceof com.bilboldev.pixeldungeonskills.levels.DailyColdRoadLevel
                 || Dungeon.level instanceof com.bilboldev.pixeldungeonskills.levels.IceBossLevel)
             com.bilboldev.pixeldungeonskills.effects.IceDust.addTo(emitters, Dungeon.level, wallShadows);
 		add( effects );

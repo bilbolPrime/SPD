@@ -9,6 +9,13 @@
         <item>The Broken Seal</item>
         <item>The Last Outpost</item>
         <item>The King\'s Hoard</item>
+        <item>Floodgates</item>
+        <item>The Manhunt</item>
+        <item>Black Powder</item>
+        <item>The Cold Road</item>
+        <item>Pit Fights</item>
+        <item>The Apothecary</item>
+        <item>Cursed Cargo</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>The Rat King is gathering his guards. Reach him before reinforcements arrive.</item>
@@ -18,5 +25,12 @@
         <item>Demons are coming through the ritual sites. Seal all three.</item>
         <item>The outpost is under attack. Hold it until help arrives.</item>
         <item>The King\'s gold is behind locked doors. Take it and get out before the gates close.</item>
+        <item>The sewers are flooding. Close three sluices, then reach the far exit.</item>
+        <item>A courier carries orders for the prison guards. Stop him before he escapes.</item>
+        <item>Three storerooms in the mine have been barricaded. Blast them open and escape before the tunnels collapse.</item>
+        <item>The cold is closing in. Cross the caves and reach shelter.</item>
+        <item>The pit master offers four fights. Choose your opponents before each round.</item>
+        <item>Three prisoners need medicine. Find the right potions and bring them back before their conditions worsen.</item>
+        <item>A sealed relic lies deep in the Demon Halls. Bring it back to the entrance.</item>
     </string-array>
 </resources>

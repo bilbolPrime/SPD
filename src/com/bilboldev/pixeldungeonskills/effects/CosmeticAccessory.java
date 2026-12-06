@@ -173,6 +173,7 @@ public final class CosmeticAccessory extends Image {
                             continue;
                         }
                         int pose = frame == 1 ? 1 : frame == 16 || frame == 17 || frame == 19 ? 2 : 0;
+                        if (style == 6 && frame == 20) pose = 2;
                         int dx = frame == 13 ? -1 : frame == 15 ? 1 : 0;
                         int dy = frame == 4 || frame == 7 ? 1 : 0;
                         for (int y = 0; y < SIZE; y++) {

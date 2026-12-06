@@ -26,7 +26,7 @@ public final class CosmeticPet extends MovieClip {
     private int style = -1;
     private int step = -1;
     private float footX, footY, lift, size;
-    private float age, thinkIn, decisionIn, opacity, riding;
+    private float age, thinkIn, decisionIn, opacity;
     private float goalX, goalY;
     private Mob watching;
     private boolean frightened;
@@ -84,7 +84,7 @@ public final class CosmeticPet extends MovieClip {
             footY = (hero.pos / floor.width() + .5f) * 16;
             goalX = footX;
             goalY = footY;
-            opacity = riding = thinkIn = decisionIn = 0;
+            opacity = thinkIn = decisionIn = 0;
             step = -1;
             if (!walkable(hero.pos)) {
                 visible = false;
@@ -99,18 +99,14 @@ public final class CosmeticPet extends MovieClip {
             lookAround(hero);
             thinkIn = .3f;
         }
-        boolean perched = ride(elapsed, heroX, heroY);
-        float travelled = 0;
-        if (!perched) {
-            if (decisionIn <= 0) {
-                chooseGoal(heroX, heroY);
-                if (step < 0) step = nextStep(goalX, goalY);
-                decisionIn = .18f;
-            }
-            if (step >= 0) travelled = walk(elapsed);
+        if (decisionIn <= 0) {
+            chooseGoal(heroX, heroY);
+            if (step < 0) step = nextStep(goalX, goalY);
+            decisionIn = .18f;
         }
+        float travelled = step >= 0 ? walk(elapsed) : 0;
         play(travelled > 0 ? run : idle);
-        pose(travelled > 0, perched);
+        pose(travelled > 0);
         if (!Difficulties.is3d) {
             int cell = cellAt(footX, footY);
             if (cell >= floor.width() && Level.solid[cell - floor.width()]) {
@@ -174,38 +170,14 @@ public final class CosmeticPet extends MovieClip {
             angle = (float)Math.atan2(enemyY - heroY, enemyX - heroX);
             radius = 13;
         }
-        if (style == 1 && !frightened && age % 18 >= 13 && age % 18 < 16) radius = 0;
         goalX = heroX + (float)Math.cos(angle) * radius;
         goalY = heroY + (float)Math.sin(angle) * radius;
     }
 
-    private boolean ride(float elapsed, float heroX, float heroY) {
-        if (style != 1 || frightened) {
-            riding = 0;
-            return false;
-        }
-        float cycle = age % 18;
-        if (riding == 0 && cycle >= 13 && cycle < 16
-                && distanceSquared(footX, footY, heroX, heroY) < 16) riding = .001f;
-        if (riding == 0) return false;
-        riding += elapsed;
-        if (riding >= 2.8f) {
-            riding = 0;
-            step = -1;
-            decisionIn = 0;
-            return false;
-        }
-        footX = heroX;
-        footY = heroY;
-        lift = 11 * Math.min(1, Math.min(riding / .35f, (2.8f - riding) / .35f));
-        step = -1;
-        return true;
-    }
-
-    private void pose(boolean moving, boolean perched) {
+    private void pose(boolean moving) {
         float pulse = (float)Math.sin(age * (watching == null ? 5 : 11));
         scale.set(size);
-        if (!perched) lift = 0;
+        lift = 0;
         if (style == 2) {
             float swell = watching == null ? 1 : 1.2f;
             scale.set(size * swell * (1 + .13f * pulse), size * swell * (1 - .13f * pulse));

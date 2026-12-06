@@ -20,6 +20,7 @@ package com.bilboldev.pixeldungeonskills.levels.painters;
 import java.util.ArrayList;
 
 import com.bilboldev.pixeldungeonskills.Dungeon;
+import com.bilboldev.pixeldungeonskills.IceCaves;
 import com.bilboldev.pixeldungeonskills.LocalCoop;
 import com.bilboldev.pixeldungeonskills.JourneyRun;
 import com.bilboldev.pixeldungeonskills.actors.mobs.Mob;
@@ -37,6 +38,7 @@ import com.bilboldev.pixeldungeonskills.items.bags.ScrollHolder;
 import com.bilboldev.pixeldungeonskills.items.bags.SeedPouch;
 import com.bilboldev.pixeldungeonskills.items.bags.WandHolster;
 import com.bilboldev.pixeldungeonskills.items.food.OverpricedRation;
+import com.bilboldev.pixeldungeonskills.items.potions.PotionOfFrost;
 import com.bilboldev.pixeldungeonskills.items.potions.PotionOfHealing;
 import com.bilboldev.pixeldungeonskills.items.scrolls.ScrollOfIdentify;
 import com.bilboldev.pixeldungeonskills.items.scrolls.ScrollOfMagicMapping;
@@ -75,7 +77,8 @@ public class ShopPainter extends Painter {
 
             if(skip > 0)
             {
-                if(range[i] instanceof Ankh == false && range[i] instanceof Bag == false)
+                if (!(range[i] instanceof Ankh) && !(range[i] instanceof Bag)
+                        && !(IceCaves.active() && range[i] instanceof PotionOfFrost))
                 {
                     skip--;
                     continue;
@@ -121,7 +124,7 @@ public class ShopPainter extends Painter {
 		case 11:
 			items.add( (Random.Int( 2 ) == 0 ? new Sword() : new Mace()).identify() );
 			items.add( new MailArmor().identify() );
-			items.add( new ScrollHolder() );
+			items.add( IceCaves.active() ? new PotionOfFrost() : new ScrollHolder() );
 			items.add( new Weightstone() );
 			break;
 

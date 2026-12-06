@@ -7,6 +7,7 @@ import com.bilboldev.noosa.ui.Button;
 import com.bilboldev.noosa.ui.Component;
 import com.bilboldev.pixeldungeonskills.CosmeticAccessories;
 import com.bilboldev.pixeldungeonskills.CosmeticPets;
+import com.bilboldev.pixeldungeonskills.StorageSkins;
 import com.bilboldev.pixeldungeonskills.SupporterEntitlements;
 import com.bilboldev.pixeldungeonskills.actors.hero.Hero;
 import com.bilboldev.pixeldungeonskills.actors.mobs.npcs.RatKing;
@@ -28,19 +29,23 @@ public final class WndHeroAppearance extends WndScrollable {
     private final Choice[] choices = new Choice[5];
     private final Choice[] accessoryChoices = new Choice[CosmeticAccessories.COUNT];
     private final Choice[] petChoices = new Choice[CosmeticPets.COUNT];
+    private final Choice[] storageChoices = new Choice[StorageSkins.COUNT + 1];
     private final Choice noAura, noAccessory, noPet;
     private final Hero hero;
     private final SupporterPreview preview;
     private final HighlightedText name;
     private final HighlightedText accessoryName;
     private final HighlightedText petDescription;
+    private final HighlightedText storageName;
     private final RedButton support;
     private final RatKingButton ratKing;
     private final int choiceWidth;
     private String typed = "";
-    private int selected, selectedAccessory, selectedPet;
+    private int selected, selectedAccessory, selectedPet, selectedStorage;
     private int lastActive = -1, lastAccessory = -1, lastPet = -1;
     private boolean lastOwned, lastAccessoriesOwned, lastPetsOwned;
+    private int lastStorage = -1;
+    private boolean lastStorageOwned;
 
     public WndHeroAppearance() {
         this(null);
@@ -54,12 +59,14 @@ public final class WndHeroAppearance extends WndScrollable {
         selected = SupporterEntitlements.ownsAura(1) ? SupporterEntitlements.selectedAura() : 1;
         selectedPet = SupporterEntitlements.ownsPets() ? CosmeticPets.selected() : 1;
         selectedAccessory = CosmeticAccessories.available() ? CosmeticAccessories.selection(hero) : 1;
+        selectedStorage = StorageSkins.available() ? StorageSkins.selected() : 1;
         Component heading = new IconTitle(Icons.SUPPORT.get(), text("appearance"));
         heading.setRect(0, 0, width, 0);
         String greeting = Game.isFreeDesktop() ? "aura_steam" : "aura_google_play";
         HighlightedText message = paragraph(text(greeting), 0, 0, bodyWidth);
         float top = message.bottom() + 6;
         preview = new SupporterPreview(selected, hero, hero == null ? 1 : hero.skin, selectedPet, selectedAccessory);
+        preview.storage(selectedStorage);
         preview.setRect(0, top, wide ? 100 : bodyWidth, 84);
         content.add(preview);
         float left = wide ? 108 : 0;
@@ -113,7 +120,21 @@ public final class WndHeroAppearance extends WndScrollable {
             petDescription.text(petText(pet), choiceWidth, false);
             descriptionHeight = Math.max(descriptionHeight, petDescription.height());
         }
-        float bottom = Math.max(preview.bottom(), petDescription.top() + descriptionHeight);
+        HighlightedText storage = paragraph("_" + text("storage_skins") + "_", left,
+                petDescription.top() + descriptionHeight + 8, choiceWidth);
+        cell = (choiceWidth - 15) / 6f;
+        for (int i = 0; i < storageChoices.length; i++) {
+            final int skin = i;
+            storageChoices[i] = new Choice(StorageSkins.image(skin), () -> chooseStorage(skin));
+            storageChoices[i].setRect(left + i * (cell + 3), storage.bottom() + 4, cell, 28);
+        }
+        storageName = paragraph("", left, storageChoices[0].bottom() + 4, choiceWidth);
+        float storageHeight = 0;
+        for (int skin = 0; skin <= StorageSkins.COUNT; skin++) {
+            storageName.text(StorageSkins.name(skin), choiceWidth, false);
+            storageHeight = Math.max(storageHeight, storageName.height());
+        }
+        float bottom = Math.max(preview.bottom(), storageName.top() + storageHeight);
         ratKing = Game.isFreeDesktop() ? new RatKingButton(bodyWidth) : null;
         if (ratKing != null) {
             ratKing.setPos(0, bottom + 6);
@@ -166,6 +187,13 @@ public final class WndHeroAppearance extends WndScrollable {
         refresh();
     }
 
+    private void chooseStorage(int skin) {
+        selectedStorage = skin;
+        preview.storage(skin);
+        StorageSkins.choose(skin);
+        refresh();
+    }
+
     private String petText(int pet) {
         return pet == 0 ? Messages.get("library.none")
                 : "_" + CosmeticPets.name(pet) + "_\n" + CosmeticPets.description(pet);
@@ -196,6 +224,7 @@ public final class WndHeroAppearance extends WndScrollable {
         super.update();
         if (lastActive != SupporterEntitlements.selectedAura() || lastPet != CosmeticPets.selected()
                 || lastAccessory != CosmeticAccessories.selection(hero)
+                || lastStorage != StorageSkins.selected() || lastStorageOwned != StorageSkins.available()
                 || lastOwned != SupporterEntitlements.ownsAura(1) || lastPetsOwned != SupporterEntitlements.ownsPets()
                 || lastAccessoriesOwned != CosmeticAccessories.available()) refresh();
     }
@@ -207,10 +236,13 @@ public final class WndHeroAppearance extends WndScrollable {
         lastOwned = SupporterEntitlements.ownsAura(1);
         lastPetsOwned = SupporterEntitlements.ownsPets();
         lastAccessoriesOwned = CosmeticAccessories.available();
+        lastStorage = StorageSkins.selected();
+        lastStorageOwned = StorageSkins.available();
         name.text(selected == 0 ? Messages.get("library.none") : text("aura_" + selected), choiceWidth, false);
         name.setColor(SupporterIcon.color(selected, 0), SupporterIcon.color(selected, 0));
         petDescription.text(petText(selectedPet), choiceWidth, false);
         accessoryName.text(selectedAccessory == 0 ? Messages.get("library.none") : CosmeticAccessories.name(selectedAccessory), choiceWidth, false);
+        storageName.text(StorageSkins.name(selectedStorage), choiceWidth, false);
         noAura.mark(lastActive == 0, true);
         noAccessory.mark(lastAccessory == 0, true);
         noPet.mark(lastPet == 0, true);
@@ -220,6 +252,9 @@ public final class WndHeroAppearance extends WndScrollable {
         }
         for (int i = 0; i < accessoryChoices.length; i++) {
             accessoryChoices[i].mark(lastAccessory == i + 1, lastAccessoriesOwned);
+        }
+        for (int i = 0; i < storageChoices.length; i++) {
+            storageChoices[i].mark(lastStorage == i, i == 0 || lastStorageOwned);
         }
         if (ratKing != null) ratKing.refresh();
     }

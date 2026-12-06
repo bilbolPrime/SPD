@@ -9,6 +9,13 @@
         <item>破碎的封印</item>
         <item>最后的哨所</item>
         <item>国王的宝库</item>
+        <item>泄洪闸</item>
+        <item>追捕信使</item>
+        <item>黑火药</item>
+        <item>寒路</item>
+        <item>斗坑之战</item>
+        <item>药剂师</item>
+        <item>诅咒之物</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>鼠王正在集结卫兵。赶在援军到来前找到他。</item>
@@ -18,5 +25,12 @@
         <item>三座祭坛正在召唤恶魔。快去封印它们。</item>
         <item>前哨站遭到攻击。坚持到援军抵达。</item>
         <item>国王的黄金藏在锁住的门后。抢到黄金，在大门关闭前逃出去。</item>
+        <item>下水道正在被淹没。关闭三座水闸，然后前往另一端的出口。</item>
+        <item>一名信使正为监狱守卫传递命令。趁他逃走前截住他。</item>
+        <item>矿井的三间仓库被路障封住了。炸开路障，在隧道坍塌前逃走。</item>
+        <item>寒意渐浓。穿过洞穴，抵达避难所。</item>
+        <item>斗坑主人安排了四场战斗。每场开始前，你可以选择对手。</item>
+        <item>三名囚犯急需药物。找到合适的药水，在病情恶化前送回来。</item>
+        <item>恶魔大厅深处藏着一件被封印的遗物。将它带回入口。</item>
     </string-array>
 </resources>

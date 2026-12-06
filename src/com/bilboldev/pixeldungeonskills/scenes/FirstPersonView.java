@@ -892,6 +892,8 @@ final class FirstPersonView {
         for (int cell = 0; cell < level.map.length; cell++) {
             int terrain = level.map[cell];
             Image art = terrainSprites[terrain];
+            if (terrain == Terrain.STORAGE && scene.storageDecoration != null
+                    && scene.storageDecoration.upright() != null) art = scene.storageDecoration.upright();
             if (terrain == Terrain.HIGH_GRASS && DungeonTileSheet.getVisualWithAlts(
                     DungeonTileSheet.FLAT_HIGH_GRASS, cell) == DungeonTileSheet.FLAT_HIGH_GRASS_ALT) {
                 art = grassAlt;

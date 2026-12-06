@@ -156,13 +156,18 @@ public final class DailyLoadout {
         target.MP = target.MMP;
         QuickSlot.resetSlots();
         int slot = 0;
-        if (target.belongings.weapon instanceof Gun) QuickSlot.values[slot++] = target.belongings.weapon;
-        if (slot < QuickSlot.visibleSlots()) QuickSlot.values[slot++] = PotionOfHealing.class;
+        int visible = QuickSlot.visibleSlots();
+        if (target.belongings.bow != null && slot < visible) QuickSlot.values[slot++] = target.belongings.bow;
+        for (Item item : target.belongings) {
+            if (slot >= visible) break;
+            if (item instanceof Gun || item instanceof Wand) QuickSlot.values[slot++] = item;
+        }
+        if (slot < visible) QuickSlot.values[slot++] = PotionOfHealing.class;
         ArrayList<TalentSkill> skills = target.talents().talents();
         skills.sort(java.util.Comparator.comparingInt((TalentSkill skill) -> skill.talent.subclass.ordinal())
                 .thenComparingInt(skill -> skill.talent.row).thenComparingInt(skill -> skill.talent.column));
         for (TalentSkill skill : skills) {
-            if (slot >= QuickSlot.visibleSlots()) break;
+            if (slot >= visible) break;
             if (QuickSlot.canAssign(skill)) QuickSlot.bind(skill, slot++);
         }
     }

@@ -9,6 +9,13 @@
         <item>Kırık Mühür</item>
         <item>Son Karakol</item>
         <item>Kralın Hazinesi</item>
+        <item>Su kapakları</item>
+        <item>İnsan avı</item>
+        <item>Kara barut</item>
+        <item>Soğuk yol</item>
+        <item>Çukur dövüşleri</item>
+        <item>Eczacı</item>
+        <item>Lanetli yük</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Fare Kral muhafızlarını topluyor. Takviye gelmeden ona ulaş.</item>
@@ -18,5 +25,12 @@
         <item>Ayin alanlarından iblisler geliyor. Üç alanı da mühürle.</item>
         <item>Karakol saldırı altında. Yardım gelene kadar dayan.</item>
         <item>Kralın altınları kilit altında. Kapılar kapanmadan altınları alıp kaç.</item>
+        <item>Kanalizasyonu su basıyor. Üç su kapağını kapat, sonra uzaktaki çıkışa ulaş.</item>
+        <item>Bir ulak, hapishane muhafızlarına emir taşıyor. Kaçmadan önce onu durdur.</item>
+        <item>Madenin üç deposu barikatlarla kapatılmış. Barikatları patlat ve tüneller çökmeden kaç.</item>
+        <item>Soğuk bastırıyor. Mağaraları geçip sığınağa ulaş.</item>
+        <item>Çukurun ustası dört dövüş sunuyor. Her karşılaşmadan önce rakiplerini seç.</item>
+        <item>Üç mahkûmun ilaca ihtiyacı var. Durumları kötüleşmeden doğru iksirleri bulup geri getir.</item>
+        <item>İblis Salonları\'nın derinlerinde mühürlü bir yadigâr yatıyor. Onu girişe geri götür.</item>
     </string-array>
 </resources>

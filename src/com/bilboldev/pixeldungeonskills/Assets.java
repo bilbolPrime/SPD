@@ -131,6 +131,7 @@ public class Assets {
 
 	public static final String ITEMS	= "items.png";
 	public static final String TERRAIN_FEATURES	= "terrain_features.png";
+	public static final String STORAGE_SKINS = "storage-skins.png";
 	public static final String PLANTS	= "plants.png";
 
 	public static final String TILES_SEWERS	= "tiles0.png";;
@@ -171,6 +172,7 @@ public class Assets {
     public static final String HERO_SKILL = "hero_skills.png";
 	public static final String DAMAGE_ICONS = "damage_icons.png";
 	public static final String DAILY_CHALLENGES = "daily-challenges.png";
+	public static final String DAILY_OBJECTS = "daily-objects.png";
 	public static final String JOURNEY_NODES = "journey-nodes.png";
 	public static final String JOURNEY_BOSS_ARENAS = "journey-boss-arenas.png";
     public static final String JOURNEY = "journey.png";

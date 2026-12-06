@@ -23,6 +23,7 @@ package com.bilboldev.pixeldungeonskills.thetiles;
 
 import com.bilboldev.noosa.Image;
 import com.bilboldev.pixeldungeonskills.Dungeon;
+import com.bilboldev.pixeldungeonskills.StorageSkins;
 import com.bilboldev.pixeldungeonskills.levels.Level;
 import com.bilboldev.pixeldungeonskills.levels.Terrain;
 import com.bilboldev.utils.PathFinder;
@@ -42,6 +43,7 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
+        if (tile == Terrain.STORAGE && StorageSkins.selected() != 0) tile = Terrain.EMPTY;
         if (tile == Terrain.COLLAPSED_CAVE) return 321;
 		if (OFFSET_TILES.contains(tile)) {
 			return tile + 256;
@@ -98,6 +100,7 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 	}
 
 	public static Image tile(int pos, int tile ) {
+        if (tile == Terrain.STORAGE && StorageSkins.selected() != 0) return StorageSkins.image(StorageSkins.selected());
 		Image img = new Image( instance.texture );
 		img.frame( instance.tileset.get( instance.getTileVisual( pos, tile, true ) ) );
 		return img;

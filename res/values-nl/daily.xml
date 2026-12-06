@@ -9,6 +9,13 @@
         <item>Het gebroken zegel</item>
         <item>De laatste buitenpost</item>
         <item>De schat van de koning</item>
+        <item>De sluizen</item>
+        <item>De klopjacht</item>
+        <item>Zwartkruit</item>
+        <item>De koude weg</item>
+        <item>Kuilgevechten</item>
+        <item>De apotheker</item>
+        <item>Vervloekte lading</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>De Rattenkoning verzamelt zijn wachters. Bereik hem voordat de versterking aankomt.</item>
@@ -18,5 +25,12 @@
         <item>Demonen komen via de rituele plekken binnen. Verzegel ze alle drie.</item>
         <item>De buitenpost wordt aangevallen. Houd stand totdat er hulp komt.</item>
         <item>Het goud van de koning ligt achter slot en grendel. Pak het en ontsnap voordat de poorten sluiten.</item>
+        <item>De riolen lopen vol. Sluit drie sluizen en bereik de verste uitgang.</item>
+        <item>Een koerier brengt bevelen naar de gevangeniswachten. Stop hem voordat hij ontsnapt.</item>
+        <item>Drie opslagkamers in de mijn zijn gebarricadeerd. Blaas ze open en ontsnap voordat de tunnels instorten.</item>
+        <item>De kou neemt toe. Steek de grotten over en bereik de schuilplaats.</item>
+        <item>De kuilmeester biedt vier gevechten aan. Kies voor elke ronde je tegenstanders.</item>
+        <item>Drie gevangenen hebben medicijnen nodig. Zoek de juiste drankjes en breng ze terug voordat hun toestand verslechtert.</item>
+        <item>Diep in de Demonenhallen ligt een verzegeld reliek. Breng het terug naar de ingang.</item>
     </string-array>
 </resources>

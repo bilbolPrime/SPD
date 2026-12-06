@@ -13,6 +13,7 @@ import com.bilboldev.pixeldungeonskills.levels.Level;
 import com.bilboldev.pixeldungeonskills.levels.DailySealLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyOutpostLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyHoardLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyAdventureLevel;
 import com.bilboldev.pixeldungeonskills.sprites.ItemSpriteSheet;
 import com.bilboldev.pixeldungeonskills.ui.Window;
 import java.util.ArrayList;
@@ -66,6 +67,10 @@ public class BossWarnings extends Group {
         }
         if (Dungeon.level instanceof DailyHoardLevel) {
             for (int cell : ((DailyHoardLevel)Dungeon.level).warningCells())
+                decorate(cell, cell, RebornBoss.ORDER, false, 1);
+        }
+        if (Dungeon.level instanceof DailyAdventureLevel) {
+            for (int cell : ((DailyAdventureLevel)Dungeon.level).warningCells())
                 decorate(cell, cell, RebornBoss.ORDER, false, 1);
         }
         for (Mob mob : Dungeon.level.mobs) if (mob.isAlive()) {

@@ -6,7 +6,9 @@ import com.bilboldev.noosa.Gizmo;
 import com.bilboldev.noosa.Group;
 import com.bilboldev.noosa.Image;
 import com.bilboldev.noosa.ui.Button;
+import com.bilboldev.pixeldungeonskills.Presentation;
 import com.bilboldev.pixeldungeonskills.RebornChallenges;
+import com.bilboldev.pixeldungeonskills.actors.hero.Hero;
 import com.bilboldev.pixeldungeonskills.messages.Messages;
 import com.bilboldev.pixeldungeonskills.scenes.GameScene;
 import com.bilboldev.pixeldungeonskills.sprites.ItemSprite;
@@ -115,6 +117,16 @@ public final class PartyWindows {
             }
         }
         Bundle title = message.getBundle("title");
+        if (!Presentation.confirmCombatMovement()
+                && title.getInt("id") == PartyCatalog.message(Messages.key(Hero.class, "move_title"))) {
+            Bundle choice = new Bundle();
+            choice.put("token", (int)next);
+            choice.put("index", 0);
+            if (PartySession.command("ui_choose", choice)) {
+                awaitResponse(next);
+                return;
+            }
+        }
         Image icon = null;
         if (message.contains("image")) {
             icon = new ItemSprite(message.getInt("image"), null);

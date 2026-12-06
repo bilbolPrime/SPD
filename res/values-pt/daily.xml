@@ -9,6 +9,13 @@
         <item>O selo quebrado</item>
         <item>O último posto</item>
         <item>O tesouro do rei</item>
+        <item>As comportas</item>
+        <item>A caçada</item>
+        <item>Pólvora negra</item>
+        <item>O caminho gelado</item>
+        <item>Lutas na arena</item>
+        <item>O boticário</item>
+        <item>Carga maldita</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>O Rei dos Ratos está reunindo seus guardas. Chegue até ele antes dos reforços.</item>
@@ -18,5 +25,12 @@
         <item>Demônios estão chegando pelos locais do ritual. Sele os três.</item>
         <item>O posto avançado está sob ataque. Resista até a ajuda chegar.</item>
         <item>O ouro do rei está trancado. Pegue-o e fuja antes que os portões se fechem.</item>
+        <item>Os esgotos estão inundando. Feche três comportas e alcance a saída do outro lado.</item>
+        <item>Um mensageiro leva ordens aos guardas da prisão. Detenha-o antes que escape.</item>
+        <item>Três depósitos da mina foram fechados com barricadas. Exploda as barreiras e fuja antes do desabamento.</item>
+        <item>O frio está aumentando. Atravesse as cavernas até o abrigo.</item>
+        <item>O mestre da arena oferece quatro lutas. Escolha os adversários antes de cada rodada.</item>
+        <item>Três prisioneiros precisam de remédios. Encontre as poções certas e leve-as antes que piorem.</item>
+        <item>Uma relíquia selada repousa nos Salões Demoníacos. Leve-a de volta à entrada.</item>
     </string-array>
 </resources>

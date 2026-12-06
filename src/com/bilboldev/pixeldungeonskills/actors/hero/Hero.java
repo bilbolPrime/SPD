@@ -40,6 +40,7 @@ import com.bilboldev.pixeldungeonskills.Badges;
 import com.bilboldev.pixeldungeonskills.Bones;
 import com.bilboldev.pixeldungeonskills.Dungeon;
 import com.bilboldev.pixeldungeonskills.LocalCoop;
+import com.bilboldev.pixeldungeonskills.Presentation;
 import com.bilboldev.pixeldungeonskills.GamesInProgress;
 import com.bilboldev.pixeldungeonskills.ResultDescriptions;
 import com.bilboldev.pixeldungeonskills.actors.Actor;
@@ -135,6 +136,7 @@ import com.bilboldev.pixeldungeonskills.levels.DailyHuntLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailySealLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyOutpostLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyHoardLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyAdventureLevel;
 import com.bilboldev.pixeldungeonskills.levels.Level;
 import com.bilboldev.pixeldungeonskills.levels.Terrain;
 import com.bilboldev.pixeldungeonskills.levels.features.AlchemyPot;
@@ -756,7 +758,11 @@ public class Hero extends Char {
 	public boolean act() {
         if (!TutorialRun.valid(this)) return false;
         if (DailyRun.checkTime()) return false;
-        if (Dungeon.level instanceof DailySealLevel) ((DailySealLevel)Dungeon.level).updateRitual();
+        if (Dungeon.level instanceof DailyAdventureLevel) {
+            ((DailyAdventureLevel)Dungeon.level).updateEvent();
+            if (DailyRun.finished()) return false;
+        }
+        else if (Dungeon.level instanceof DailySealLevel) ((DailySealLevel)Dungeon.level).updateRitual();
         else if (Dungeon.level instanceof DailyOutpostLevel) ((DailyOutpostLevel)Dungeon.level).updateSiege();
         else if (Dungeon.level instanceof DailyHoardLevel) ((DailyHoardLevel)Dungeon.level).updateAlarm();
         refreshBonuses();
@@ -1218,6 +1224,11 @@ public class Hero extends Char {
                 TutorialRun.update();
                 return false;
             }
+			if (Dungeon.level instanceof DailyAdventureLevel) {
+				ready();
+				((DailyAdventureLevel)Dungeon.level).depart(this);
+				return false;
+			}
 			if (Dungeon.level instanceof DailyHoardLevel) {
 				ready();
 				((DailyHoardLevel)Dungeon.level).depart(this);
@@ -1279,6 +1290,11 @@ public class Hero extends Char {
                 }
                 return false;
             }
+			if (Dungeon.level instanceof DailyAdventureLevel) {
+				ready();
+				((DailyAdventureLevel)Dungeon.level).depart(this);
+				return false;
+			}
 			if (Dungeon.level instanceof DailyHoardLevel) {
 				ready();
 				GameScene.show(new WndMessage(Messages.get("daily.hoard_entrance_desc")));
@@ -1733,7 +1749,8 @@ public class Hero extends Char {
             curAction = new HeroAction.Storage( cell );
 
         }else  {
-			if (!confirmed && cell != pos && !Level.adjacent(pos, cell) && hasAdjacentEnemy()) {
+			if (!confirmed && (PartySession.remoteContext() || Presentation.confirmCombatMovement())
+					&& cell != pos && !Level.adjacent(pos, cell) && hasAdjacentEnemy()) {
 				confirmMove(cell);
 				return false;
 			}

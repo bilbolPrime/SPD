@@ -9,6 +9,13 @@
         <item>Złamana pieczęć</item>
         <item>Ostatni posterunek</item>
         <item>Królewski skarbiec</item>
+        <item>Śluzy</item>
+        <item>Obława</item>
+        <item>Czarny proch</item>
+        <item>Mroźny szlak</item>
+        <item>Walki w dole</item>
+        <item>Aptekarz</item>
+        <item>Przeklęty ładunek</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Król Szczurów zbiera strażników. Dotrzyj do niego, zanim nadejdą posiłki.</item>
@@ -18,5 +25,12 @@
         <item>Z miejsc rytuału nadciągają demony. Zapieczętuj wszystkie trzy.</item>
         <item>Posterunek jest atakowany. Utrzymaj go do nadejścia pomocy.</item>
         <item>Złoto króla jest pod kluczem. Zdobądź je i uciekaj, zanim bramy się zamkną.</item>
+        <item>Kanały zalewa woda. Zamknij trzy śluzy, a potem dotrzyj do odległego wyjścia.</item>
+        <item>Goniec niesie rozkazy strażnikom więzienia. Zatrzymaj go, zanim ucieknie.</item>
+        <item>Trzy magazyny kopalni zabarykadowano. Wysadź przeszkody i uciekaj przed zawałem.</item>
+        <item>Mróz narasta. Przejdź przez jaskinie do schronienia.</item>
+        <item>Zarządca dołu proponuje cztery walki. Przed każdą wybierz przeciwników.</item>
+        <item>Trzej więźniowie potrzebują lekarstw. Znajdź odpowiednie mikstury i wróć, zanim ich stan się pogorszy.</item>
+        <item>W głębi Sal Demonów spoczywa zapieczętowana relikwia. Zanieś ją do wejścia.</item>
     </string-array>
 </resources>

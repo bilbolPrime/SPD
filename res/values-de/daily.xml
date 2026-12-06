@@ -9,6 +9,13 @@
         <item>Das gebrochene Siegel</item>
         <item>Der letzte Außenposten</item>
         <item>Der Schatz des Königs</item>
+        <item>Die Schleusen</item>
+        <item>Die Menschenjagd</item>
+        <item>Schwarzpulver</item>
+        <item>Der kalte Weg</item>
+        <item>Grubenkämpfe</item>
+        <item>Der Apotheker</item>
+        <item>Verfluchte Fracht</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Der Rattenkönig versammelt seine Wachen. Erreiche ihn, bevor die Verstärkung eintrifft.</item>
@@ -18,5 +25,12 @@
         <item>An den Ritualstätten tauchen Dämonen auf. Versiegle alle drei Stätten.</item>
         <item>Der Außenposten wird angegriffen. Halte durch, bis Hilfe eintrifft.</item>
         <item>Das Gold des Königs liegt hinter verschlossenen Türen. Hol es dir und entkomme, bevor die Tore schließen.</item>
+        <item>Die Kanalisation läuft voll. Schließe drei Schleusen und erreiche den fernen Ausgang.</item>
+        <item>Ein Bote bringt den Gefängniswachen ihre Befehle. Halte ihn auf, bevor er entkommt.</item>
+        <item>Drei Vorratskammern der Mine sind verbarrikadiert. Sprenge sie auf und fliehe vor dem Einsturz.</item>
+        <item>Die Kälte nimmt zu. Durchquere die Höhlen und erreiche den Unterschlupf.</item>
+        <item>Der Grubenmeister bietet vier Kämpfe an. Wähle vor jeder Runde deine Gegner.</item>
+        <item>Drei Gefangene brauchen Medizin. Finde die richtigen Tränke und bringe sie zurück, bevor ihr Zustand sich verschlechtert.</item>
+        <item>Tief in den Dämonenhallen liegt eine versiegelte Reliquie. Bring sie zum Eingang zurück.</item>
     </string-array>
 </resources>

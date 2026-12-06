@@ -10,6 +10,7 @@ import com.bilboldev.pixeldungeonskills.levels.DailyHuntLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailySealLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyOutpostLevel;
 import com.bilboldev.pixeldungeonskills.levels.DailyHoardLevel;
+import com.bilboldev.pixeldungeonskills.levels.DailyAdventureLevel;
 import com.bilboldev.pixeldungeonskills.messages.Messages;
 import com.bilboldev.pixeldungeonskills.ui.GameLog;
 import com.bilboldev.pixeldungeonskills.ui.Window;
@@ -65,7 +66,8 @@ public class DailyScene extends GameScene {
             else {
                 String key = "daily.lost";
                 if (DailyRun.won()) {
-                    if (Dungeon.level instanceof DailyHoardLevel) key = "daily.hoard_won";
+                    if (Dungeon.level instanceof DailyAdventureLevel) key = "daily.won_" + DailyRun.scenario(DailyRun.day());
+                    else if (Dungeon.level instanceof DailyHoardLevel) key = "daily.hoard_won";
                     else if (Dungeon.level instanceof DailyOutpostLevel) key = "daily.outpost_won";
                     else if (Dungeon.level instanceof DailySealLevel) key = "daily.seal_won";
                     else if (Dungeon.level instanceof DailyHuntLevel) key = "daily.hunt_won";
@@ -79,6 +81,7 @@ public class DailyScene extends GameScene {
     }
 
     private String progress() {
+        if (Dungeon.level instanceof DailyAdventureLevel) return ((DailyAdventureLevel)Dungeon.level).progress();
         if (Dungeon.level instanceof DailyOutpostLevel) {
             DailyOutpostLevel outpost = (DailyOutpostLevel)Dungeon.level;
             return outpost.waveNumber() + ":" + outpost.waveActive() + ":" + (outpost.nextWaveTurns() <= 10);

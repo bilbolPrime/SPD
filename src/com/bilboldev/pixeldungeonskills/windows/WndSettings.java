@@ -97,6 +97,7 @@ public class WndSettings extends WndScrollable {
 		IconTitle heading = new IconTitle(Icons.PREFS.get(), Messages.get(WndGame.class, "settings"));
 		heading.setRect(0, 0, width, 0);
 		if (!isDesktopRuntime()) addButtonLayoutChoice();
+		addCombatMovementWarning();
 		if (Dungeon.rules().hasRebornEncounters()) {
 			addHelperCardChoice();
 			addDungeonEffects();
@@ -127,6 +128,7 @@ public class WndSettings extends WndScrollable {
 		addUiScaleSlider(inGame);
 		addQuickSlotSlider();
 		if (inGame && !isDesktopRuntime()) addButtonLayoutChoice();
+		addCombatMovementWarning();
 		if (inGame && Dungeon.rules().hasRebornEncounters()) addDungeonEffects();
 		addAudioSliders();
 		btnLanguage = settingAction(languageText(), () -> showLanguagePicker(inGame));
@@ -228,6 +230,7 @@ public class WndSettings extends WndScrollable {
 
 	private void addRebornControls(boolean inGame) {
 		section("controls_language");
+		addCombatMovementWarning();
 		btnLanguage = settingAction(languageText(), () -> showLanguagePicker(inGame));
 		if (ControlSettings.backend != null)
 			settingAction(Messages.get(WndControls.class, "title"), () -> WndSettings.this.add(new WndControls()));
@@ -250,6 +253,11 @@ public class WndSettings extends WndScrollable {
 	private void addDungeonEffects() {
 		settingToggle(Messages.get(WndSettings.class, "dungeon_effects"), Presentation.dungeonEffects(),
 				value -> Presentation.dungeonEffects(value));
+	}
+
+	private void addCombatMovementWarning() {
+		settingToggle(Messages.get(WndSettings.class, "confirm_combat_movement"), Presentation.confirmCombatMovement(),
+				value -> Presentation.confirmCombatMovement(value));
 	}
 
 	private void addAudioSliders() {

@@ -9,6 +9,13 @@
         <item>Le sceau brisé</item>
         <item>Le dernier avant-poste</item>
         <item>Le trésor du roi</item>
+        <item>Les vannes</item>
+        <item>La chasse à l\'homme</item>
+        <item>Poudre noire</item>
+        <item>La route du froid</item>
+        <item>Combats de fosse</item>
+        <item>L\'apothicaire</item>
+        <item>Le fardeau maudit</item>
     </string-array>
     <string-array name="daily_reminder_messages">
         <item>Le Roi des rats rassemble ses gardes. Atteignez-le avant l\'arrivée des renforts.</item>
@@ -18,5 +25,12 @@
         <item>Des démons arrivent par les sites rituels. Scellez-les tous les trois.</item>
         <item>L\'avant-poste est attaqué. Tenez jusqu\'à l\'arrivée des secours.</item>
         <item>L\'or du roi est sous clé. Emparez-vous-en et fuyez avant la fermeture des portes.</item>
+        <item>Les égouts débordent. Fermez trois vannes, puis rejoignez la sortie opposée.</item>
+        <item>Un messager porte les ordres des gardiens. Arrêtez-le avant sa fuite.</item>
+        <item>Trois réserves de la mine sont barricadées. Faites-les sauter et fuyez avant l\'effondrement.</item>
+        <item>Le froid s\'installe. Traversez les grottes jusqu\'à l\'abri.</item>
+        <item>Le maître de la fosse propose quatre combats. Choisissez vos adversaires avant chaque manche.</item>
+        <item>Trois prisonniers ont besoin de médicaments. Trouvez les bonnes potions et rapportez-les avant que leur état empire.</item>
+        <item>Une relique scellée repose au fond des salles démoniaques. Ramenez-la à l\'entrée.</item>
     </string-array>
 </resources>
